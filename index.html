@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f8f4f0">
+  <title>Lipscollection — Everyday bags, elevated</title>
+  <meta name="description" content="Temukan tas pilihan untuk menemani setiap aktivitas bersama Lipscollection.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="#"><span class="brand-mark">L</span><span>LIPSCOLLECTION<small>CURATED FOR YOUR EVERYDAY</small></span></a>
+  <nav><a href="#koleksi">Koleksi</a><a href="#tentang">Tentang</a><a href="#cara-belanja">Cara Belanja</a></nav>
+  <button class="cart-pill" id="openCart" aria-label="Buka keranjang">Tas belanja <span id="cartCount">0</span></button>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow">THE EVERYDAY EDIT · LIPSCOLLECTION</p>
+      <h1>Temukan tas yang<br><em>mewakili gayamu.</em></h1>
+      <p class="hero-desc">Pilihan tas untuk menemani hari-hari kamu — simpel, versatile, dan selalu punya karakter.</p>
+      <a class="primary-btn" href="#koleksi">Jelajahi koleksi <span>↗</span></a>
+      <div class="hero-note"><span class="dot"></span> Pilihan gaya untuk setiap momen</div>
+    </div>
+    <div class="hero-art">
+      <div class="hero-image"><img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=1000&q=85" alt="Tas wanita warna netral"></div>
+      <div class="floating-label">A LITTLE<br><b>DETAIL</b><br>GOES A LONG WAY.</div>
+      <div class="hero-index">01 / NEW SEASON</div>
+    </div>
+  </section>
+
+  <section class="benefits">
+    <div><span>01</span><b>Curated collection</b><small>Pilihan model yang dikurasi</small></div>
+    <div><span>02</span><b>Easy checkout</b><small>Belanja praktis melalui website</small></div>
+    <div><span>03</span><b>JNE & J&T</b><small>Estimasi ongkir saat checkout</small></div>
+  </section>
+
+  <section class="collection section" id="koleksi">
+    <div class="section-heading"><div><p class="eyebrow">SHOP THE EDIT</p><h2>Koleksi pilihan</h2></div><p>Temukan teman baru untuk setiap aktivitasmu.</p></div>
+    <div class="product-grid" id="productGrid"></div>
+  </section>
+
+  <section class="story section" id="tentang">
+    <div class="story-image"><img src="https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=1100&q=85" alt="Detail koleksi tas"></div>
+    <div class="story-copy"><p class="eyebrow">A NOTE FROM US</p><h2>Style that feels<br><em>like you.</em></h2><p>Lipscollection menghadirkan pilihan tas yang mudah dipadukan dan nyaman menemani rutinitas. Temukan model favoritmu dan jadikan setiap hari terasa lebih personal.</p><a href="#koleksi" class="text-link">Lihat koleksi <span>→</span></a></div>
+  </section>
+
+  <section class="how section" id="cara-belanja">
+    <p class="eyebrow">SIMPLE & EASY</p><h2>Belanja dalam beberapa langkah.</h2>
+    <div class="steps"><div><span>01</span><b>Pilih produk</b><p>Tambahkan tas favorit ke keranjang.</p></div><div><span>02</span><b>Isi alamat</b><p>Masukkan alamat dan kode pos tujuan.</p></div><div><span>03</span><b>Cek ongkir</b><p>Pilih layanan JNE atau J&T yang tersedia.</p></div><div><span>04</span><b>Selesaikan pesanan</b><p>Kirim detail pesanan melalui WhatsApp.</p></div></div>
+  </section>
+</main>
+
+<footer><a class="brand footer-brand" href="#"><span class="brand-mark">L</span><span>LIPSCOLLECTION<small>CURATED FOR YOUR EVERYDAY</small></span></a><p>Find your everyday favorite.</p><small>© <span id="year"></span> Lipscollection. All rights reserved.</small></footer>
+
+<div class="overlay" id="overlay"></div>
+<aside class="cart-drawer" id="cartDrawer" aria-label="Keranjang belanja">
+  <div class="drawer-head"><div><p class="eyebrow">YOUR SELECTION</p><h3>Keranjang</h3></div><button class="close-btn" id="closeCart">×</button></div>
+  <div id="cartItems" class="cart-items"></div>
+  <div class="cart-bottom">
+    <div class="subtotal"><span>Subtotal produk</span><b id="subtotal">Rp0</b></div>
+    <button class="primary-btn full" id="goCheckout">Lanjut checkout <span>→</span></button>
+    <small>Ongkir dihitung setelah alamat tujuan diisi.</small>
+  </div>
+</aside>
+
+<div class="modal-wrap" id="checkoutModal">
+  <div class="modal">
+    <div class="drawer-head"><div><p class="eyebrow">FINAL STEP</p><h3>Checkout</h3></div><button class="close-btn" id="closeCheckout">×</button></div>
+    <form id="checkoutForm">
+      <div class="form-grid">
+        <label>Nama lengkap<input required name="name" autocomplete="name" placeholder="Nama penerima"></label>
+        <label>Nomor WhatsApp<input required name="phone" inputmode="tel" placeholder="08xxxxxxxxxx"></label>
+        <label class="wide">Alamat lengkap<textarea required name="address" rows="2" placeholder="Nama jalan, nomor rumah, RT/RW, patokan"></textarea></label>
+        <label>Kecamatan / kelurahan tujuan<input required name="area" id="areaSearch" placeholder="Contoh: Kebayoran Baru"></label>
+        <label>Kode pos<input required name="postal" inputmode="numeric" maxlength="5" placeholder="Kode pos"></label>
+        <label class="wide">Pilih lokasi tujuan
+          <select id="destinationSelect" required><option value="">Cari kecamatan/kelurahan atau kode pos dahulu</option></select>
+          <small class="hint">Pilih hasil lokasi yang paling sesuai dengan alamat penerima.</small>
+        </label>
+        <label>Berat total paket<input id="totalWeight" readonly value="0 gram"></label>
+        <label class="wide"><button type="button" class="outline-btn full" id="calculateShipping">Hitung ongkir JNE & J&T</button></label>
+        <div class="wide" id="shippingResults"><p class="hint">Tarif pengiriman akan muncul setelah lokasi dipilih.</p></div>
+        <label class="wide">Metode pembayaran
+          <select name="payment" required><option value="">Pilih metode</option><option>QRIS (konfirmasi manual)</option><option>Transfer bank (konfirmasi manual)</option><option>E-wallet (konfirmasi manual)</option></select>
+        </label>
+        <div class="wide total-panel"><div><span>Subtotal produk</span><b id="checkoutSubtotal">Rp0</b></div><div><span>Ongkir</span><b id="shippingTotal">Belum dihitung</b></div><div class="grand"><span>Total</span><b id="grandTotal">Rp0</b></div></div>
+      </div>
+      <button class="primary-btn full" type="submit">Kirim pesanan via WhatsApp <span>↗</span></button>
+      <p class="hint">Pembayaran dan konfirmasi dilakukan manual oleh admin setelah pesanan dikirim.</p>
+    </form>
+  </div>
+</div>
+<script src="/app.js"></script>
+</body></html>
