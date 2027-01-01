@@ -41,3 +41,4 @@ Deploy gratis yang disarankan:
 Dokumentasi:
 https://www.rajaongkir.com/docs/shipping-cost/getting_started/endpoint
 https://www.rajaongkir.com/docs/shipping-cost/endpoint-rajaongkir-for-search-base/search-destination
+Update konfigurasi RajaOngkir 1 Januari 2027
